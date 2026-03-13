@@ -1,0 +1,73 @@
+﻿<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectGuid>{2CCDEDF2-471B-4B60-AD48-8ED7A5D835D5}</ProjectGuid>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <OutputType>Library</OutputType>
+    <RootNamespace>kiddo</RootNamespace>
+    <AssemblyName>kiddo</AssemblyName>
+    <DebugInfo>True</DebugInfo>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Platform)' == 'x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DebugSymbols>True</DebugSymbols>
+    <DebugType>Full</DebugType>
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DebugSymbols>False</DebugSymbols>
+    <DebugType>None</DebugType>
+    <Optimize>True</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="IronRuby">
+      <HintPath>C:\Program Files\SharpDevelop\3.0\bin\..\AddIns\AddIns\BackendBindings\RubyBinding\IronRuby.dll</HintPath>
+    </Reference>
+    <Reference Include="mscorlib" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="example\example-todo.rb" />
+    <Compile Include="lib\kiddo.rb" />
+    <Compile Include="lib\kiddo\core.rb" />
+    <Compile Include="lib\kiddo\core\app.rb" />
+    <Compile Include="lib\kiddo\core\dispatcher.rb" />
+    <Compile Include="lib\kiddo\core\extension\object.rb" />
+    <Compile Include="lib\kiddo\core\extension\symbol.rb" />
+    <Compile Include="lib\kiddo\data.rb" />
+    <Compile Include="lib\kiddo\data\binding.rb" />
+    <Compile Include="lib\kiddo\data\mutable_string_value_converter.rb" />
+    <Compile Include="lib\kiddo\data\notify_changed.rb" />
+    <Compile Include="lib\kiddo\visual.rb" />
+    <Compile Include="lib\kiddo\visual\draw_handler.rb" />
+    <Compile Include="lib\kiddo\visual\layout\flow_layout.rb" />
+    <Compile Include="lib\kiddo\visual\layout\screen.rb" />
+    <Compile Include="lib\kiddo\visual\layout\stack_layout.rb" />
+    <Compile Include="lib\kiddo\visual\trigger\event_mapper.rb" />
+    <Compile Include="lib\kiddo\visual\widget\button.rb" />
+    <Compile Include="lib\kiddo\visual\widget\edit_box.rb" />
+    <Compile Include="lib\kiddo\visual\widget\edit_line.rb" />
+    <Compile Include="lib\kiddo\visual\widget\image.rb" />
+    <Compile Include="lib\kiddo\visual\widget\list_box.rb" />
+    <Compile Include="lib\kiddo\visual\widget\text.rb" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="example" />
+    <Folder Include="lib" />
+    <Folder Include="lib\kiddo" />
+    <Folder Include="lib\kiddo\core" />
+    <Folder Include="lib\kiddo\core\extension" />
+    <Folder Include="lib\kiddo\data" />
+    <Folder Include="lib\kiddo\visual" />
+    <Folder Include="lib\kiddo\visual\layout" />
+    <Folder Include="lib\kiddo\visual\trigger" />
+    <Folder Include="lib\kiddo\visual\widget" />
+  </ItemGroup>
+  <Target Name="Build" />
+</Project>
